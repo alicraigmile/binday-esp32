@@ -65,6 +65,8 @@ void setBinColor(const String& binType) {
   // Black = General (Mapped from GREY_DATE, Using White for high visibility)
   } else if (type.indexOf("BLACK") >= 0 || type.indexOf("GENERAL") >= 0 || type.indexOf("GREY") >= 0) {
     color = CRGB::White; 
+  } else if (type.indexOf("OFF") >= 0) {
+    color = CRGB::Black; 
   } else {
     // Unknown bin type, set to Red as an alert
     Serial.printf("Unknown bin type received: %s. Setting color to Red.\n", binType.c_str());
@@ -95,7 +97,7 @@ void initWiFi() {
   Serial.println("\nWiFi connected.");
   Serial.print("IP Address: ");
   Serial.println(WiFi.localIP());
-  setBinColor("Black"); // Turn off LED once connected
+  setBinColor("Off"); // Turn off LED once connected
 }
 
 void initTime() {
@@ -117,7 +119,7 @@ void initTime() {
     Serial.println("\nFailed to obtain time from NTP server. Continuing with unsynced time.");
     setBinColor("Red");
     delay(2000);
-    setBinColor("Black");
+    setBinColor("Off");
     return;
   }
 }
@@ -256,7 +258,7 @@ void checkBinTime() {
 
   // To get 7 PM (19:00) the day before, we subtract 5 hours (24 - 19 = 5 hours)
   time_t alertStartTime = nextBinCollectionTime - (5 * 3600); 
-  
+
   
   // 3. Check if the current time is within the alert window
   if (nowTimeT >= alertStartTime && nowTimeT < alertEndTime) {
@@ -265,7 +267,7 @@ void checkBinTime() {
   } else {
     // Time is outside the window, turn the LED off.
     Serial.println("Alert window closed. LED is OFF.");
-    setBinColor("Black");
+    setBinColor("Off");
   }
   
   // Optional detailed logging
@@ -294,7 +296,7 @@ void setup() {
   // Setup FastLED
   FastLED.addLeds<WS2812B, LED_PIN, GRB>(leds, NUM_LEDS);
   FastLED.setBrightness(LED_BRIGHTNESS);
-  setBinColor("Black"); // Start with LED off
+  setBinColor("Off"); // Start with LED off
 
   initWiFi();
   initTime();

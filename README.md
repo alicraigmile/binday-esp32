@@ -89,3 +89,18 @@ Before uploading the code, you **MUST** update the following values in the `bin_
    * If the current time falls between **7:00 PM the day before** and **7:00 AM on the collection day**, it calls `setBinColor()` with the `currentBinType`.
 
 4. **Loop:** The code checks the time every **5 minutes** and fetches the updated schedule from the API every **6 hours** (`CHECK_INTERVAL_MS`).
+
+## 🐞 Serial Debugging
+
+This application outputs detailed status messages to the Serial Monitor, which is essential for troubleshooting Wi-Fi connectivity, API fetching, time synchronisation, and bin calculation logic.
+
+To view these messages, ensure the following steps are completed:
+
+1. **Board Setting:** In your Arduino IDE, set the **'USB CDC On Boot'** option to **'Enabled'** when configuring your ESP32-S3 board. This ensures the USB port is active for serial communication from the moment the board boots.
+2. **Serial Monitor:** Open the Serial Monitor and set the baud rate to:
+
+```
+115200 Baud
+```
+
+This baud rate is configured in the `setup()` function of the `bin_reminder.ino` file via `Serial.begin(115200);`.
